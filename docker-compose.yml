@@ -23,7 +23,7 @@ services:
     ports:
       - "5001:5001"
     networks:
-      - csbiweb-tunnel
+      - bridge
 
   frontend:
     image: juwono136/inventorcs-frontend:latest
@@ -35,11 +35,11 @@ services:
     ports:
       - "8080:8080"
     networks:
-      - csbiweb-tunnel
+      - bridge
 
 volumes:
   mongodb_data:
 
 networks:
-  csbiweb-tunnel:
+  bridge:
     external: true
